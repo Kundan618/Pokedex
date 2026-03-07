@@ -1,0 +1,17 @@
+.pokemon-list-header {
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+    font-size: xx-large;
+    letter-spacing: 10px;
+    font-weight: bold;
+
+}
+
+.pokemon-list-wrapper {
+    display: flex;
+    /* flex-direction: column; */
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+}
+
