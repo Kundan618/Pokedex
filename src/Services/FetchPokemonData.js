@@ -4,7 +4,7 @@ import axiosInstance from "../Helpers/axiosInstance";
 
 export async function FetchPokemonData(offset = 0, limit = 20) {
     try {
-        const responce = await axiosInstance.get(`?offset=${offset}&limit=${limit}`);
+        const responce = await axiosInstance.get(`/pokemon?offset=${offset}&limit=${limit}`);
         // console.log(responce.data);
 
         const pokemonResults = responce.data.results;

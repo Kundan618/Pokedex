@@ -1,38 +1,72 @@
 
 import './PokemonDetails.css'
-import React from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
+import PokemonContainer from '../Pokemon/PokemonContainer'
 
-const PokemonDetails = () => {
-  const { state: { name, height, weight, image, types } } = useLocation()
-  const navigate = useNavigate()
+const PokemonDetails = ({ name, height, weight, image, types, navigate, similarPokemon }) => {
+
   return (
-    <div className='pokemon-details-wrapper'>
-      <h1
+    <>
+      <div className='pokemon-details-wrapper'>
+        <h1
+          style={{
+            letterSpacing: '10px',
+            marginBottom: "0px",
+            cursor: 'pointer',
+
+          }}
+          onClick={() => {
+            navigate('/')
+          }}>
+
+          POKEDEX
+        </h1>
+        <div className="name">{name}</div>
+        <div className='pokemon-details-image'> <img src={image} alt={name} /></div>
+        <div className='pokemon-attr'>
+          <div>Height : {height}</div>
+          <div>Weight : {weight}</div>
+        </div>
+        <div className='pokemon-types'>
+          <b>Types :</b> {types.map((type) => {
+            return <span key={type} className='type'>{type}</span>
+          })}
+        </div>
+      </div>
+      <div className='similar-pokemon-container'
+      style={{
+        display:"flex",
+        flexDirection:"column",
+        alignItems:"center",
+
+      }}
+      >
+        <div className='similar-list-header'
         style={{
-          letterSpacing: '10px',
-          marginBottom: "0px",
-          cursor: 'pointer',
-
+          fontSize:"30px",
+          margin:" 1.5rem 0",
         }}
-        onClick={() => {
-          navigate('/')
-        }}>
+        >
+          Similar Pokemon
+        </div>
+        <div className='pokemon-list-wrapper'>
+          {similarPokemon?.map((pokemon) => {
+            return (
+              <PokemonContainer
+                name={pokemon.name}
+                id={pokemon.id}
+                weight={pokemon.weight}
+                height={pokemon.height}
+                image={pokemon.image}
+                types={pokemon.types}
 
-        POKEDEX
-      </h1>
-      <div className="name">{name}</div>
-      <div className='pokemon-details-image'> <img src={image} alt={name} /></div>
-      <div className='pokemon-attr'>
-        <div>Height : {height}</div>
-        <div>Weight : {weight}</div>
+              />
+            )
+          })}
+        </div>
       </div>
-      <div className='pokemon-types'>
-        <b>Types :</b> {types.map((type) => {
-          return <span key={type} className='type'>{type}</span>
-        })}
-      </div>
-    </div>
+
+
+    </>
   )
 }
 

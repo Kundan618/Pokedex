@@ -1,13 +1,13 @@
 import React from 'react'
 import { Route, Routes } from 'react-router-dom'
-import PokemonDetails from '../PokemonDetails/PokemonDetails'
 import Pokedex from '../Pokedex/Pokedex'
+import PokemonDetailsContainer from '../PokemonDetails/PokemonDetailsContainer'
 
 const Routing = () => {
   return (
     <Routes>
       <Route path="/" element={<Pokedex />} />
-      <Route path="/:name/:id" element={<PokemonDetails />} />
+      <Route path="/:name/:id" element={<PokemonDetailsContainer />} />
       <Route path="*" element={<div style={{
         display: "flex",
         justifyContent: "center",

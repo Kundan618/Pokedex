@@ -1,30 +1,54 @@
-body{
-      background-color: burlywood;
+body {
+    background-color: burlywood;
 }
-.pokemon-details-wrapper{
+
+.pokemon-details-wrapper {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 2rem;
-  
+    /* margin-bottom: 1.5rem; */
+
 }
-.name{
+
+.name {
     font-size: xx-large;
     letter-spacing: 1.5rem;
-
-
 }
-.pokemon-attr{
+
+.pokemon-details-image {
+    width: 250px;
+    height: 250px;
+
+    img {
+        width: 100%;
+        height: 100%;
+    }
+}
+
+.pokemon-attr {
     display: flex;
     font-size: larger;
     gap: 2rem;
 
 }
-.pokemon-types{
+
+.pokemon-types {
     display: flex;
     gap: 1rem;
+    align-items: center;
+
+
     b {
         font-size: x-large;
+    }
+    .type{
+        border: 1px solid black;
+        background-color: #f0f0f0;
+        padding: 0.3rem 0.5rem;
+        font-size: large;
+        border-radius: 10px;
+        
     }
 }
